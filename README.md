@@ -37,8 +37,8 @@ AI-Native-Software-Maker/
 │   ├── test-case-template.md    # Test cases (incl. channel click-through specialty), tiered UAT checklist, defect record template
 │   └── release-checklist.md     # Release checklist and delivery doc pack template
 ├── prompts/
-│   └── doubao-prompt.md         # Prompt you can paste directly into Doubao
-│   └── qwen-prompt.md           # Prompt you can paste directly into Qwen
+│   ├── doubao-prompt.md         # Prompt you can paste directly into Doubao
+│   └── qwen-prompt.md           # Prompt you can paste directly into Qwen Office (Tongyi Qianwen)
 └── README.md
 ```
 
@@ -69,7 +69,13 @@ You can also import the `.skill` bundle with one click.
 2. Select all and copy its contents.
 3. Create an agent in Doubao and paste it into the "persona / prompt" field.
 
-### Method 3: import into Claude / other Skill-supporting tools
+### Method 3: import into Qwen Office
+
+1. Open `prompts/qwen-prompt.md`.
+2. Select all and copy its contents.
+3. Create an agent in Qwen Office (Tongyi Qianwen office suite) and paste it into the "persona / prompt" field.
+
+### Method 4: import into Claude / other Skill-supporting tools
 
 Put `SKILL.md` and its `references/` directory into that tool's skills directory (follows the Anthropic Skill spec).
 
