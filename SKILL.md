@@ -5,7 +5,7 @@ description: End-to-end AI-native software delivery workflow. Dig out real needs
 
 # AI-Native-Software-Maker
 
-> **You dream it, I ship it.**
+> **You think, I do.**
 
 ## Overview
 

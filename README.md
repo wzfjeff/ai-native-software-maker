@@ -1,6 +1,6 @@
 # AI-Native-Software-Maker
 
-> **You dream it, I ship it.**
+> **You think, I do.**
 
 An end-to-end AI-native software delivery skill: dig out real needs from user scenarios → analyze the current process → optimize it into an AI-native form → code + test cases → software testing → publish and deliver (local run by default).
 
