@@ -38,6 +38,7 @@ AI-Native-Software-Maker/
 │   └── release-checklist.md     # Release checklist and delivery doc pack template
 ├── prompts/
 │   └── doubao-prompt.md         # Prompt you can paste directly into Doubao
+│   └── qwen-prompt.md           # Prompt you can paste directly into Qwen
 └── README.md
 ```
 
