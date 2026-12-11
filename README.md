@@ -95,9 +95,19 @@ You can also import the `.skill` bundle with one click.
 2. Select all and copy its contents.
 3. Create an agent in Qwen Office (Tongyi Qianwen office suite) and paste it into the "persona / prompt" field.
 
-### Method 4: import into Claude / other Skill-supporting tools
+### Method 4: import into Claude Code / Cursor / other Skill-supporting tools
 
-Put `SKILL.md` and its `references/` directory into that tool's skills directory (follows the Anthropic Skill spec).
+These tools read skills from a `skills/` directory. Copy the whole folder into it (folder name must match `name` in `SKILL.md`, i.e. `ai-native-software-maker`):
+
+```bash
+# Claude Code (personal skills)
+cp -r ai-native-software-maker ~/.claude/skills/
+
+# Cursor (project-level skills)
+mkdir -p .cursor/skills && cp -r ai-native-software-maker .cursor/skills/
+```
+
+Follows the Anthropic Skill spec, so any tool that reads `SKILL.md` + `references/` works the same way.
 
 ## Upload to GitHub
 
