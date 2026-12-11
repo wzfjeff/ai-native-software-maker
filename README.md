@@ -1,8 +1,19 @@
 # AI-Native-Software-Maker
 
-> **You think, I do.**
+**Who it's for:** product managers and business people who can't code, but have a real process they want turned into working software.
 
-An end-to-end AI-native software delivery skill: dig out real needs from user scenarios → analyze the current process → optimize it into an AI-native form → code + test cases → software testing → publish and deliver (local run by default).
+**What it solves:** turns one vague sentence — "I want to build X" — into running, tested, shippable software.
+
+**How to install:**
+
+```bash
+git clone https://github.com/wzfjeff/ai-native-software-maker.git
+cp -r ai-native-software-maker ~/.workbuddy/skills/
+```
+
+Or paste `prompts/doubao-prompt.md` / `prompts/qwen-prompt.md` directly into Doubao / Qwen Office. See [How to import](#how-to-import-into-an-ai-tool) for every supported tool.
+
+> **You think, I do.** — an end-to-end AI-native software delivery skill.
 
 ## What it does
 
@@ -52,6 +63,15 @@ AI-Native-Software-Maker/
 | 4. Code & test cases | Implement + write tests in sync + control & value-flow-back self-check + runtime-channel check and click-through | Code + test cases + channel check table |
 | 5. Software testing | Auto-run tests + coverage gate + value-flow-back verification + channel click-through + tiered UAT + defect loop | Comprehensive test report (metrics + root causes) |
 | 6. Publish & deliver | Local delivery (default) / deployment / online app | Release artifact + delivery doc pack (on disk) |
+
+## Compatibility & triggers
+
+| Tool | How to install | What to say to trigger it |
+|------|----------------|---------------------------|
+| **WorkBuddy** | Import the `.skill` bundle, or copy the folder to `~/.workbuddy/skills/` | "Build a small tool / optimize a process / hand this process to AI" |
+| **Doubao** | Paste the full text of `prompts/doubao-prompt.md` into an agent's persona | Describe your business scenario in plain words |
+| **Qwen Office** | Paste the full text of `prompts/qwen-prompt.md` into an agent's persona | Describe your business scenario in plain words |
+| **Claude Code / Cursor** | Copy `SKILL.md` + `references/` into the tool's skills directory | Describe your business scenario in plain words |
 
 ## How to import into an AI tool
 
