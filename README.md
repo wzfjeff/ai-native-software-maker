@@ -48,8 +48,9 @@ AI-Native-Software-Maker/
 │   ├── test-case-template.md    # Test cases (incl. channel click-through specialty), tiered UAT checklist, defect record template
 │   └── release-checklist.md     # Release checklist and delivery doc pack template
 ├── prompts/
-│   ├── doubao-prompt.md         # Prompt you can paste directly into Doubao
-│   └── qwen-prompt.md           # Prompt you can paste directly into Qwen Office (Tongyi Qianwen)
+│   ├── doubao-prompt.md         # Chat-environment edition — paste into Doubao (no local execution assumed)
+│   ├── qwen-prompt.md           # Chat-environment edition — paste into Qwen Office (no local execution assumed)
+│   └── local-agent-prompt.md    # Local-execution edition — for agents that can run code/tests on disk (WorkBuddy, Claude Code)
 └── README.md
 ```
 
@@ -74,6 +75,8 @@ AI-Native-Software-Maker/
 | **Claude Code / Cursor** | Copy `SKILL.md` + `references/` into the tool's skills directory | Describe your business scenario in plain words |
 
 ## How to import into an AI tool
+
+> Two prompt editions: `doubao-prompt.md` / `qwen-prompt.md` are **chat-environment editions** — the AI gives you full code plus run commands, you execute them. `local-agent-prompt.md` is the **local-execution edition** — for agents that can write to disk and run tests themselves (WorkBuddy, Claude Code). Pick the one that matches where you actually run.
 
 ### Method 1: import into WorkBuddy
 
