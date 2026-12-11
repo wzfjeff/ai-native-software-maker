@@ -50,7 +50,7 @@ AI-Native-Software-Maker/
 ├── prompts/
 │   ├── doubao-prompt.md         # Chat-environment edition — paste into Doubao (no local execution assumed)
 │   ├── qwen-prompt.md           # Chat-environment edition — paste into Qwen Office (no local execution assumed)
-│   └── local-agent-prompt.md    # Local-execution edition — for agents that can run code/tests on disk (WorkBuddy, Claude Code)
+│   └── local-agent-prompt.md    # Local-execution edition — for agents that run code/tests but have no skills directory
 └── README.md
 ```
 
@@ -67,16 +67,37 @@ AI-Native-Software-Maker/
 
 ## Compatibility & triggers
 
-| Tool | How to install | What to say to trigger it |
-|------|----------------|---------------------------|
+Two delivery forms, chosen by what the tool can actually read. **If the tool can read a `SKILL.md` directory, install the folder — do not paste a prompt.** The folder loads progressively (`description` → `SKILL.md` → only the reference files actually referenced), so you keep all six reference documents instead of a condensed summary.
+
+### Skills-capable tools — install the folder
+
+| Tool | Install location | What to say to trigger it |
+|------|------------------|---------------------------|
 | **WorkBuddy** | Import the `.skill` bundle, or copy the folder to `~/.workbuddy/skills/` | "Build a small tool / optimize a process / hand this process to AI" |
-| **Doubao** | Paste the full text of `prompts/doubao-prompt.md` into an agent's persona | Describe your business scenario in plain words |
-| **Qwen Office** | Paste the full text of `prompts/qwen-prompt.md` into an agent's persona | Describe your business scenario in plain words |
-| **Claude Code / Cursor** | Copy `SKILL.md` + `references/` into the tool's skills directory | Describe your business scenario in plain words |
+| **Claude Code** | `~/.claude/skills/` (personal) or `.claude/skills/` (project) | Describe your business scenario in plain words |
+| **GitHub Copilot** (VS Code) | Project: `.github/skills/`, `.claude/skills/`, `.agents/skills/`. Personal: `~/.copilot/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | Describe your business scenario in plain words |
+| **Trae** | Project: `.trae/skills/`. Global: `~/.trae-cn/skills`. Or upload the zip via Settings → Skills | Describe your business scenario in plain words |
+| **Cursor** | `.cursor/skills/` | Describe your business scenario in plain words |
+| **Codex CLI** | `.agents/skills/` | Describe your business scenario in plain words |
+
+### Prompt-only tools — paste the text
+
+These environments have no skills directory, and usually no way to touch your local filesystem. The workflow is therefore condensed into one pasteable file — roughly 12% the size of the full skill. It works, but the reference depth is gone.
+
+| Tool | Paste this | What to say to trigger it |
+|------|------------|---------------------------|
+| **Doubao** | `prompts/doubao-prompt.md` into an agent's persona | Describe your business scenario in plain words |
+| **Qwen Office** | `prompts/qwen-prompt.md` into an agent's persona | Describe your business scenario in plain words |
+| **ChatGPT / GPTs / web agents** | `prompts/local-agent-prompt.md`, or `prompts/doubao-prompt.md` if the instructions field rejects long text | Describe your business scenario in plain words |
+
+### One install, several tools
+
+- `~/.claude/skills/` is read by **both** Claude Code and GitHub Copilot — install once, both pick it up.
+- `.agents/skills/` is the cross-tool open-standard directory ([agentskills.io](https://agentskills.io)) read by Copilot, Trae and Codex. In Trae, enable the `.agents` skills directory switch first (Settings → Skills).
 
 ## How to import into an AI tool
 
-> Two prompt editions: `doubao-prompt.md` / `qwen-prompt.md` are **chat-environment editions** — the AI gives you full code plus run commands, you execute them. `local-agent-prompt.md` is the **local-execution edition** — for agents that can write to disk and run tests themselves (WorkBuddy, Claude Code). Pick the one that matches where you actually run.
+> **Decide the delivery form first.** If the tool can read a `SKILL.md` directory (WorkBuddy, Claude Code, Copilot, Trae, Cursor, Codex), install the whole folder — the prompt editions are not needed there, and they carry only about 12% of the method. Only for tools without a skills directory: `doubao-prompt.md` / `qwen-prompt.md` are **chat-environment editions** (the AI gives you complete code plus run commands, you execute them and paste results back), and `local-agent-prompt.md` is the **local-execution edition** for agents that write to disk and run tests on their own but have no skills mechanism.
 
 ### Method 1: import into WorkBuddy
 
@@ -98,19 +119,36 @@ You can also import the `.skill` bundle with one click.
 2. Select all and copy its contents.
 3. Create an agent in Qwen Office (Tongyi Qianwen office suite) and paste it into the "persona / prompt" field.
 
-### Method 4: import into Claude Code / Cursor / other Skill-supporting tools
+### Method 4: import into any Skill-capable tool (Claude Code / Copilot / Cursor / Codex)
 
-These tools read skills from a `skills/` directory. Copy the whole folder into it (folder name must match `name` in `SKILL.md`, i.e. `ai-native-software-maker`):
+These tools read skills from a directory. Copy the whole folder into it — **the folder name must match `name` in `SKILL.md`** (i.e. `ai-native-software-maker`), otherwise the tool silently refuses to load it:
 
 ```bash
-# Claude Code (personal skills)
+# Claude Code (personal) — this location is also read by GitHub Copilot
 cp -r ai-native-software-maker ~/.claude/skills/
 
-# Cursor (project-level skills)
+# GitHub Copilot (project level, shared with the team)
+mkdir -p .github/skills && cp -r ai-native-software-maker .github/skills/
+
+# Cursor (project level)
 mkdir -p .cursor/skills && cp -r ai-native-software-maker .cursor/skills/
+
+# Codex CLI / any agent reading the open .agents directory (project level)
+mkdir -p .agents/skills && cp -r ai-native-software-maker .agents/skills/
 ```
 
-Follows the Anthropic Skill spec, so any tool that reads `SKILL.md` + `references/` works the same way.
+Follows the [Agent Skills](https://agentskills.io) open standard, so any tool that reads `SKILL.md` + `references/` works the same way.
+
+### Method 5: import into Trae
+
+Trae offers three import paths, and **they are not equivalent**:
+
+1. **Upload a zip (recommended).** Settings → Skills → Create → upload a zip of this folder. Trae unpacks the whole directory, so `references/` survives. Build the zip yourself:
+   ```bash
+   zip -r ai-native-software-maker.zip ai-native-software-maker
+   ```
+2. **Copy into the skills directory.** Project: `.trae/skills/`; global: `~/.trae-cn/skills` (Windows: `%userprofile%/.trae-cn/skills`).
+3. **Avoid the three-field form.** Trae's Create Skill panel only accepts name / description / instructions. Pasting `SKILL.md` there silently drops all six reference files, leaving a great workflow with none of its supporting method.
 
 ## Upload to GitHub
 
