@@ -7,7 +7,7 @@
 **How to install:**
 
 ```bash
-git clone https://github.com/wzfjeff/ai-native-software-maker.git
+git clone https://github.com/zstech-labs/ai-native-software-maker.git
 cp -r ai-native-software-maker ~/.workbuddy/skills/
 ```
 
