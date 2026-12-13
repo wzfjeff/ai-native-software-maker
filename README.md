@@ -161,6 +161,10 @@ git remote add origin <your repo URL>
 git push -u origin main
 ```
 
+## Changelog
+
+Current version: **v1.0.0**. See [CHANGELOG.md](CHANGELOG.md) for what the first release contains.
+
 ## License
 
 MIT
