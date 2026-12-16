@@ -180,3 +180,7 @@ Current version: **v1.0.3**. See [CHANGELOG.md](CHANGELOG.md) for what each rele
 ## License
 
 MIT
+
+## Privacy
+
+This skill collects no data and makes no network requests. See [PRIVACY.md](PRIVACY.md).
