@@ -11,7 +11,7 @@ git clone https://github.com/zstech-labs/ai-native-software-maker.git
 cp -r ai-native-software-maker ~/.workbuddy/skills/
 ```
 
-Or paste `prompts/doubao-prompt.md` / `prompts/qwen-prompt.md` directly into Doubao / Qwen Office. See [How to import](#how-to-import-into-an-ai-tool) for every supported tool.
+Or upload this folder (or the release zip) as a skill in **Doubao Work** (sidebar → 插件·技能·伙伴 → Skills → + Add → Upload skill), or paste `prompts/qwen-prompt.md` into Qwen Office. See [How to import](#how-to-import-into-an-ai-tool) for every supported tool.
 
 > **You think, I do.** — an end-to-end AI-native software delivery skill.
 
@@ -48,7 +48,7 @@ AI-Native-Software-Maker/
 │   ├── test-case-template.md    # Test cases (incl. channel click-through specialty), tiered UAT checklist, defect record template
 │   └── release-checklist.md     # Release checklist and delivery doc pack template
 ├── prompts/
-│   ├── doubao-prompt.md         # Chat-environment edition — paste into Doubao (no local execution assumed)
+│   ├── doubao-prompt.md         # Chat-environment edition — for plain Doubao chat / agents without skill upload (Doubao Work can upload the skill, see Method 2)
 │   ├── qwen-prompt.md           # Chat-environment edition — paste into Qwen Office (no local execution assumed)
 │   └── local-agent-prompt.md    # Local-execution edition — for agents that run code/tests but have no skills directory
 └── README.md
@@ -74,6 +74,7 @@ Two delivery forms, chosen by what the tool can actually read. **If the tool can
 | Tool | Install location | What to say to trigger it |
 |------|------------------|---------------------------|
 | **WorkBuddy** | Import the `.skill` bundle, or copy the folder to `~/.workbuddy/skills/` | "Build a small tool / optimize a process / hand this process to AI" |
+| **Doubao Work** (豆包工作, desktop) | Sidebar → 插件·技能·伙伴 → Skills → **+ Add** → **Upload skill**; drag in the folder (or a zip) containing `SKILL.md` | Describe your business scenario in plain words |
 | **Claude Code** | `~/.claude/skills/` (personal) or `.claude/skills/` (project) | Describe your business scenario in plain words |
 | **GitHub Copilot** (VS Code) | Project: `.github/skills/`, `.claude/skills/`, `.agents/skills/`. Personal: `~/.copilot/skills/`, `~/.claude/skills/`, `~/.agents/skills/` | Describe your business scenario in plain words |
 | **Trae** | Project: `.trae/skills/`. Global: `~/.trae-cn/skills`. Or upload the zip via Settings → Skills | Describe your business scenario in plain words |
@@ -86,9 +87,11 @@ These environments have no skills directory, and usually no way to touch your lo
 
 | Tool | Paste this | What to say to trigger it |
 |------|------------|---------------------------|
-| **Doubao** | `prompts/doubao-prompt.md` into an agent's persona | Describe your business scenario in plain words |
+| **Doubao (plain chat / agents without skill upload)** | `prompts/doubao-prompt.md` into an agent's persona | Describe your business scenario in plain words |
 | **Qwen Office** | `prompts/qwen-prompt.md` into an agent's persona | Describe your business scenario in plain words |
 | **ChatGPT / GPTs / web agents** | `prompts/local-agent-prompt.md`, or `prompts/doubao-prompt.md` if the instructions field rejects long text | Describe your business scenario in plain words |
+
+> Doubao Work can upload the whole skill folder — use that instead of pasting. The prompt carries only about 12% of the method.
 
 ### One install, several tools
 
@@ -97,7 +100,7 @@ These environments have no skills directory, and usually no way to touch your lo
 
 ## How to import into an AI tool
 
-> **Decide the delivery form first.** If the tool can read a `SKILL.md` directory (WorkBuddy, Claude Code, Copilot, Trae, Cursor, Codex), install the whole folder — the prompt editions are not needed there, and they carry only about 12% of the method. Only for tools without a skills directory: `doubao-prompt.md` / `qwen-prompt.md` are **chat-environment editions** (the AI gives you complete code plus run commands, you execute them and paste results back), and `local-agent-prompt.md` is the **local-execution edition** for agents that write to disk and run tests on their own but have no skills mechanism.
+> **Decide the delivery form first.** If the tool can read a `SKILL.md` directory (WorkBuddy, Doubao Work, Claude Code, Copilot, Trae, Cursor, Codex), install the whole folder or upload the skill — the prompt editions are not needed there, and they carry only about 12% of the method. Only for tools without a skills directory: `doubao-prompt.md` / `qwen-prompt.md` are **chat-environment editions** (the AI gives you complete code plus run commands, you execute them and paste results back), and `local-agent-prompt.md` is the **local-execution edition** for agents that write to disk and run tests on their own but have no skills mechanism.
 
 ### Method 1: import into WorkBuddy
 
@@ -109,9 +112,18 @@ You can also import the `.skill` bundle with one click.
 
 ### Method 2: import into Doubao
 
+**Doubao Work supports uploading a skill package — prefer that**, because `SKILL.md` and all six `references/` files take effect together:
+
+1. Open Doubao Work (desktop), go to 插件·技能·伙伴 in the left sidebar → **Skills**.
+2. Top right → **+ Add** → **Upload skill**.
+3. Drag in the whole `ai-native-software-maker` folder (or the release zip). The folder / archive must contain `SKILL.md`, and the top-level folder name must match `name` in `SKILL.md` (`ai-native-software-maker`).
+4. In a task, type `/` or `@` to pick the skill, or just describe your business scenario.
+
+Fall back to pasting the prompt only in plain Doubao chat (or when you don't want to upload the skill):
+
 1. Open `prompts/doubao-prompt.md`.
 2. Select all and copy its contents.
-3. Create an agent in Doubao and paste it into the "persona / prompt" field.
+3. Create an agent in Doubao and paste it into the "persona / prompt" field. This carries the main workflow only — reference depth is lost.
 
 ### Method 3: import into Qwen Office
 
