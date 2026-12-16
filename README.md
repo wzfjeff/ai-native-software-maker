@@ -175,7 +175,7 @@ git push -u origin main
 
 ## Changelog
 
-Current version: **v1.0.2**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
+Current version: **v1.0.3**. See [CHANGELOG.md](CHANGELOG.md) for what each release contains.
 
 ## License
 
