@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-16
+
+### Changed
+
+- Doubao wording aligned with the desktop app's two entry points: the **"New Work Task" mode (新工作任务)** loads the full skill package (SKILL.md + six references); the **"New Chat" mode (新对话)** pastes `prompts/doubao-prompt.md`. Updated the compatibility matrix, import instructions (Method 2) and the Doubao prompt scope lines.
+- `SKILL.md` frontmatter now carries `display_name`, `display_name_zh`, `display_name_en`, `version`, `description_zh` and `description_en`, matching the WorkBuddy package-upload fields.
+- Chinese display name set to **AI原生软件设计师** (English: AI-Native Software Designer).
+
 ## [1.0.0] - 2026-12-13
 
 First public release.
