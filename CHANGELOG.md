@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-16
+
+### Added
+
+- `metadata.display_name` / `metadata.display_description` in `SKILL.md` frontmatter, following the Doubao Skills spec. The Doubao desktop client shows the skill as **AI原生软件设计师** instead of the Title-Cased name (`Ai Native Software Maker`).
+
+### Changed
+
+- `version` in `SKILL.md` frontmatter bumped to **1.0.2** to match the release tag.
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed
