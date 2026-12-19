@@ -74,7 +74,7 @@ Keeps every requirement traceable: who raised it, which scenario, what value. Pr
 | Could | Nice to have | Do when time allows |
 | Won't | Explicitly excluded this round | Record in the "won't do" list |
 
-## Output template
+## Requirements Confirmation Sheet template (Stage 1 output, written only once)
 
 ```
 ## Requirement list
@@ -94,4 +94,4 @@ Keeps every requirement traceable: who raised it, which scenario, what value. Pr
 - Won't do this round:
 ```
 
-**Gate**: restate the above to the user and only enter Stage 2 after "yes, exactly that."
+**Gate**: the sheet above is the Stage 1 output — write it once, present it as-is, and enter Stage 2 only after "yes, exactly that." **Never write a second restatement.**

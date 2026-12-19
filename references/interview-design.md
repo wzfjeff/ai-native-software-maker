@@ -8,7 +8,7 @@ The delivery methodology common among international consulting firms splits soft
 
 This skill's interview design borrows three points:
 
-1. **Staged + confirmation gates**: the interview runs in rounds, with a restate-and-confirm at the end of each round, no skipping.
+1. **Staged + confirmation gates**: the interview runs in rounds; at the end of each round restate only what is new or changed and confirm, without re-pasting the whole list, and never skip a stage.
 2. **Value-oriented (business case)**: ask "what value to achieve" before "what features to have."
 3. **Traceable requirements (RTM)**: every requirement can say "who raised it, which scenario, what value."
 
@@ -16,7 +16,7 @@ It also borrows the **diverge → converge** rhythm of design-thinking workshops
 
 ## Four-step interview funnel (diverge → converge)
 
-Proceed in order; do a small confirmation at the end of each step.
+Proceed in order; at the end of each step confirm only what is new or changed in this step, without re-pasting the whole list.
 
 ### Step 1: empathize with the current state (diverge · listen)
 Goal: let the user tell, in their own words, "how it's done now / what they want to do."
@@ -156,11 +156,11 @@ The persona must separately record technical background, because it decides how 
 
 ## General interview principles
 
-1. Listen first, ask later; restate and confirm a lot; don't rush to give solutions.
+1. Listen first, ask later; restate only what is new or changed in this round; don't rush to give solutions.
 2. Use the user's own language; don't introduce jargon.
 3. Focus on one topic at a time; avoid jumping around.
 4. Record the original wording and your understanding separately.
-5. Restate and confirm at the end of each round; continue only after "yes."
+5. At the end of each round restate the changes and confirm; continue only after "yes." Do not re-paste the whole list.
 
 ## Interview output → handoff to the next stage
 

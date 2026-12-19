@@ -5,6 +5,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-19
+
+### Fixed
+
+- Stage 1 requirement confirmation could be printed twice in one turn (e.g. two identical "一、项目范围（最终锁定版）" blocks). The skill asked for the Stage 1 output and then asked to "restate" it at the confirmation gate, while the interview flow also asked for a restate-and-confirm after every step and every round — the model executed all of them and pasted the same list again.
+- Added a **no-duplicate output discipline** to `SKILL.md`: a stage's output is written once; the confirmation gate presents that same output instead of writing a second restatement; revisions output only what changed; never post a draft and a "final version" in the same turn.
+- Stage 1 output is now named the **Requirements Confirmation Sheet** (written once, output only once); the gate wording in `SKILL.md`, `references/requirement-mining.md` and `references/interview-design.md` no longer asks for a second restatement, and per-step / per-round confirmations restate only what is new or changed.
+- The same wording is synced to the three prompts, the expert agent prompt and the Chinese source package.
+
+### Changed
+
+- `version` in `SKILL.md` frontmatter bumped to **1.0.4**.
+
 ## [1.0.3] - 2026-12-16
 
 ### Changed

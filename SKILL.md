@@ -3,7 +3,7 @@ name: ai-native-software-maker
 display_name: AI原生软件设计师
 display_name_zh: AI原生软件设计师
 display_name_en: AI-Native Software Designer
-version: 1.0.3
+version: 1.0.4
 description: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。
 description_zh: 端到端 AI 原生软件交付工作流。从用户场景挖掘真实需求，分析与用户讨论现有流程，把流程优化为 AI 原生形态，再据此编码并同步生成测试用例，完成基础通用软件测试，最后发布交付（默认本地运行并落盘交付文档包，需要在线链接时才发布为在线应用）。当用户描述业务/生活场景并想自动化或工具化、抱怨现有流程低效想改进、要求优化流程或让流程交给 AI 来做、或直接提出做一个小工具/小程序/内部系统/软件时使用。强调分阶段确认、AI 原生设计与测试发布闭环，禁止跳过需求与流程优化直接写代码；阶段 1 先把用户说的控件与格式主张转写成业务语义，默认按非专业使用者主动选对交互控件与组合方案；控件取值必须回流显示并通过行为级用例验证；阶段 4 先核对目标运行通道支持哪些控件交互并在该通道内实点，UAT 按验收人技术背景分两套口径（专业方要根因，非专业方只看能不能点通）。
 description_en: End-to-end AI-native software delivery workflow with six gated stages, from requirement mining and AS-IS analysis to TO-BE redesign, coding with synchronized tests, testing, and release. Trigger when a user wants to automate a business or everyday scenario, complains about an inefficient process, asks to hand a process to AI, or requests a small tool, mini program, internal system, or software. Local execution with an on-disk delivery package is the default; publish online only for a requested shareable link. Enforce staged sign-off and never code before requirements are complete and the process is optimized. Stage 1 rewrites widget and format demands into business semantics and picks native controls for non-technical users; control values must flow back to the view and pass behavior-level tests.
@@ -48,6 +48,8 @@ Six stages. **You must confirm with the user at the end of every stage before mo
 
 > Who executes what: coding, test-script generation, and test runs in stages 4–5 are **automatically executed by the AI agent** — the user does not write code or run tests manually. The interviews in stages 1–3, the confirmation gate at every stage, UAT in stage 5, and the final acceptance in stage 6 must involve real people and cannot be done by the AI.
 
+> **No-duplicate output discipline**: a stage's output is written **once**. The confirmation gate presents that same output to the user for sign-off — **never write a second restatement of it**. When the user asks for revisions, output only what changed, not the whole text again; never post a draft and then a "final version" in the same turn.
+
 ## Stage 1: Requirements
 
 Goal: through careful interviewing, turn the user's vague scenario description into clear, verifiable, traceable real requirements, and drop fake ones.
@@ -60,9 +62,9 @@ How:
 4. Record requirements with business use cases and a requirements traceability matrix (see `references/requirement-mining.md`) so every requirement is traceable.
 5. **Requirements wording discipline: write only business semantics, never implementation claims.** "text box / dropdown / popup / fill it in format X / such-and-such button" in the user's words are claims about implementation, not requirements. Rewrite each one as "who + in what scenario + what data to submit or obtain + what outcome to achieve"; remove control names and format requirements from the requirement list, and record the original wording and the reason for stripping into the "implementation-claim stripping record" to stay traceable. Control form is decided in Stage 4 by the AI based on the user persona and the control decision table (see `references/interview-design.md`, `references/ui-control-selection.md`).
 
-Output: requirement list (with source / scenario / value / priority, **business semantics only**) + success criteria + fake-requirement drop record + implementation-claim stripping record.
+Output: **Requirements Confirmation Sheet** (written once, output only once) = requirement list (with source / scenario / value / priority, **business semantics only**) + success criteria + fake-requirement drop record + implementation-claim stripping record.
 
-✅ Confirmation gate: restate the requirement list to the user and only continue after "yes, exactly that." **Restate in business semantics only, no control names.** If the user again names a specific control, confirm the business goal and record it as a stripped item, not into the requirement list.
+✅ Confirmation gate: present the Requirements Confirmation Sheet above to the user and ask "are these requirements accurate, and is anything missing?"; continue only after "yes, exactly that." **Do not write a second restatement or paste the list again.** Use business semantics only, no control names. If the user again names a specific control, confirm the business goal and record it as a stripped item, not into the requirement list.
 
 ## Stage 2: Current process analysis
 
